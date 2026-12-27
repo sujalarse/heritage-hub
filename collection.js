@@ -133,6 +133,7 @@ const pairs = [
 ];
 const all = [...original, ...more];
 function questions(l) {
+  if (l.questions?.length) return l.questions;
   const index = all.findIndex(
     (x) => x.source === l.source && x.question === l.question,
   );

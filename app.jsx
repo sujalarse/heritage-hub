@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { Photo, Quiz, Stats } from "./features";
+import { QuizEditor, Photo, Quiz, Stats } from "./features";
 async function api(path, data) {
   const response = await fetch(
     "/api/" + path,
@@ -244,8 +244,11 @@ function App() {
                     ? r.score +
                       "/" +
                       r.total +
-                      (r.previous_score != null && r.total === 3
-                        ? " · Earlier quiz " + r.previous_score + "/1"
+                      (r.previous_score != null
+                        ? " · Earlier quiz " +
+                          r.previous_score +
+                          "/" +
+                          r.previous_total
                         : "")
                     : r
                       ? "Reading"
@@ -263,7 +266,8 @@ function App() {
           key={route}
           onSubmit={(e) => {
             const content = form(e);
-            content.answer = +content.answer;
+            content.questions = JSON.parse(content.questions);
+            Object.assign(content, content.questions[0]);
             act("draft", { id, content }, "studio");
           }}
         >
@@ -286,9 +290,6 @@ function App() {
             source: "Reference URL",
             video: "Video page URL (optional)",
             art: "Image URL or motif (dome, lamp, circle, lotus)",
-            question: "Quiz question",
-            a: "Option A",
-            b: "Option B",
           }).map(([k, label]) => (
             <label key={k}>
               {label}
@@ -303,18 +304,7 @@ function App() {
               )}
             </label>
           ))}
-          <label>
-            Correct answer
-            <select name="answer" defaultValue={l?.answer}>
-              <option value="0">A</option>
-              <option value="1">B</option>
-            </select>
-          </label>
-          <p>
-            Collection lessons include two additional questions linked to the
-            original source and question. Changing either starts a
-            single-question quiz.
-          </p>
+          <QuizEditor initial={l?.questions} />
           <button>Submit for approval</button>
         </form>
       );
@@ -339,9 +329,18 @@ function App() {
               <summary>
                 {d.content.title} · {d.name} · {d.target ? "Revision" : "New"}
               </summary>
-              {Object.entries(d.content).map(([k, v]) => (
-                <p key={k}>
-                  <b>{k}</b> — {k === "answer" ? ["A", "B"][v] : v}
+              {Object.entries(d.content)
+                .filter(([k]) => k !== "questions")
+                .map(([k, v]) => (
+                  <p key={k}>
+                    <b>{k}</b> — {k === "answer" ? ["A", "B"][v] : v}
+                  </p>
+                ))}
+              {d.content.questions?.slice(1).map((q, i) => (
+                <p key={i}>
+                  <b>Question {i + 2}</b> {q.question}
+                  <br />
+                  A. {q.a} · B. {q.b} · Correct {q.answer ? "B" : "A"}
                 </p>
               ))}
               {admin && (
@@ -472,6 +471,7 @@ function Library({ lessons, categories, progress }) {
   const [q, search] = useState(""),
     [state, choose] = useState(""),
     [category, filter] = useState("");
+  const [limit, expand] = useState(12);
   const matches = lessons.filter(
     (l) =>
       (!state || l.state === state) &&
@@ -514,7 +514,7 @@ function Library({ lessons, categories, progress }) {
         </div>
       </div>
       <div className="grid">
-        {matches.map((l) => (
+        {matches.slice(0, limit).map((l) => (
           <a className="card" key={l.id} href={"#lesson/" + l.id}>
             <Photo lesson={l} />
             <div>
@@ -533,6 +533,13 @@ function Library({ lessons, categories, progress }) {
           </a>
         ))}
       </div>
+      {matches.length > limit && (
+        <p>
+          <button onClick={() => expand(limit + 12)}>
+            Show more lessons ({matches.length - limit} left)
+          </button>
+        </p>
+      )}
       {!matches.length && (
         <p>No matching lessons. Try another state or category.</p>
       )}

@@ -94,3 +94,56 @@ export function Stats({ items }) {
     </div>
   );
 }
+
+export function QuizEditor({ initial }) {
+  const empty = { question: "", a: "", b: "", answer: 0 };
+  const [rows, set] = useState(initial || [empty]);
+  function update(index, key, value) {
+    set(rows.map((q, i) => (index === i ? { ...q, [key]: value } : q)));
+  }
+  return (
+    <section>
+      <h3>Quiz · {rows.length} / 10</h3>
+      <input type="hidden" name="questions" value={JSON.stringify(rows)} />
+      {rows.map((q, i) => (
+        <fieldset key={i}>
+          <legend>Question {i + 1}</legend>
+          {["question", "a", "b"].map((key, j) => (
+            <label key={key}>
+              {["Prompt", "Option A", "Option B"][j]}
+              <input
+                required
+                maxLength={500}
+                value={q[key]}
+                onChange={(e) => update(i, key, e.target.value)}
+              />
+            </label>
+          ))}
+          <label>
+            Correct answer
+            <select
+              value={q.answer}
+              onChange={(e) => update(i, "answer", Number(e.target.value))}
+            >
+              <option value="0">A</option>
+              <option value="1">B</option>
+            </select>
+          </label>
+          {rows.length > 1 && (
+            <button
+              type="button"
+              onClick={() => set(rows.filter((_, n) => n !== i))}
+            >
+              Remove question
+            </button>
+          )}
+        </fieldset>
+      ))}
+      {rows.length < 10 && (
+        <button type="button" onClick={() => set([...rows, empty])}>
+          + Add question
+        </button>
+      )}
+    </section>
+  );
+}

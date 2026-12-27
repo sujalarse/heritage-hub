@@ -70,5 +70,167 @@
     "page": "https://commons.wikimedia.org/wiki/File:Qutub_Minar_.jpg",
     "art": "lamp",
     "title": "Qutb Minar"
+  },
+  "https://whc.unesco.org/en/list/242/": {
+    "author": "No machine-readable author provided. Soman assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Ajanta_%2863%29.jpg",
+    "i": 8,
+    "art": "circle",
+    "title": "Ajanta Caves"
+  },
+  "https://whc.unesco.org/en/list/243/": {
+    "author": "Gatis Pāvils",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:ElloraWik.jpg",
+    "i": 9,
+    "art": "lotus",
+    "title": "Ellora Caves"
+  },
+  "https://whc.unesco.org/en/list/244/": {
+    "author": "Christian Haugen",
+    "license": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Elephanta_Caves_Trimurti.jpg",
+    "i": 10,
+    "art": "lamp",
+    "title": "Elephanta Caves"
+  },
+  "https://whc.unesco.org/en/list/251/": {
+    "author": "Argha1812",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Agra_Fort_2.jpg",
+    "i": 11,
+    "art": "circle",
+    "title": "Agra Fort"
+  },
+  "https://whc.unesco.org/en/list/255/": {
+    "author": "Marcin Białek",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Fatehput_Sikiri_Buland_Darwaza_gate_2010.jpg",
+    "i": 12,
+    "art": "lotus",
+    "title": "Fatehpur Sikri"
+  },
+  "https://whc.unesco.org/en/list/249/": {
+    "author": "https://www.flickr.com/photos/pnglife/",
+    "license": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mamallapuram_view.jpg",
+    "i": 13,
+    "art": "lamp",
+    "title": "Mahabalipuram"
+  },
+  "https://whc.unesco.org/en/list/250/": {
+    "author": "Ms Sarah Welch",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:A_collage_of_Great_living_Chola_temples_UNESCO_heritage_site.jpg",
+    "i": 14,
+    "art": "circle",
+    "title": "Great Living Chola Temples"
+  },
+  "https://whc.unesco.org/en/list/240/": {
+    "author": "PLBechly",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1_Khajuraho.jpg",
+    "i": 15,
+    "art": "lotus",
+    "title": "Khajuraho"
+  },
+  "https://whc.unesco.org/en/list/231/": {
+    "author": "PerSona77",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Delhi_fort.jpg",
+    "i": 16,
+    "art": "lamp",
+    "title": "Red Fort"
+  },
+  "https://whc.unesco.org/en/list/234/": {
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Old_Goa%2C_Se_Cathedral%2C_Panoramic_view.jpg",
+    "i": 18,
+    "art": "lotus",
+    "title": "Churches of Old Goa"
+  },
+  "https://whc.unesco.org/en/list/922/": {
+    "author": "Bernard Gagnon",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Rani_ki_vav_02.jpg",
+    "i": 19,
+    "art": "lamp",
+    "title": "Rani-ki-Vav"
+  },
+  "https://whc.unesco.org/en/list/1338/": {
+    "author": "Knowledge Seeker",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Jantar_Mantar_at_Jaipur.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Jantar_Mantar_at_Jaipur.jpg",
+    "i": 20,
+    "art": "circle",
+    "title": "Jantar Mantar"
+  },
+  "https://whc.unesco.org/en/list/1101/": {
+    "author": "Priyank Singhvi",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Jain_Temple%2C_Pavagadh_%28cropped%29.jpg",
+    "i": 21,
+    "art": "lotus",
+    "title": "Champaner-Pavagadh"
+  },
+  "https://whc.unesco.org/en/list/1645/": {
+    "author": "Lalit Gajjer",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:DHOLAVIRA_SITE_%2824%29.jpg",
+    "i": 22,
+    "art": "lamp",
+    "title": "Dholavira"
+  },
+  "https://whc.unesco.org/en/list/944/": {
+    "author": "Arne Hückelheim",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:DarjeelingTrainFruitshopCrop.JPG",
+    "i": 24,
+    "art": "lotus",
+    "title": "Darjeeling Himalayan Railway"
+  },
+  "https://whc.unesco.org/en/list/338/": {
+    "author": "AmAnand",
+    "license": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Manas_landscape_rhino.jpg",
+    "i": 26,
+    "art": "circle",
+    "title": "Manas Wildlife Sanctuary"
+  },
+  "https://whc.unesco.org/en/list/340/": {
+    "author": "Nikhilchandra81",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Common_Parakeet_at_Keoladeo_National_Park%2C_Bharatpur_Rajasthan%2C_India.jpg",
+    "i": 27,
+    "art": "lotus",
+    "title": "Keoladeo National Park"
+  },
+  "https://whc.unesco.org/en/list/452/": {
+    "author": "Soumyajit Nandy",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sundarban_Tiger.jpg",
+    "i": 29,
+    "art": "circle",
+    "title": "Sundarbans National Park"
   }
 }

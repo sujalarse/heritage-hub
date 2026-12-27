@@ -56,7 +56,7 @@ test("Student, teacher and administrator workflow", async (t) => {
   await api("view", { id: 1 });
   await db.query("update progress set score=1,total=1 where lid=1");
   assert.equal((await api("quiz", { id: 1, choice: [1, 0, 1] })).score, 3);
-  assert.equal(home.lessons.length, 8);
+  assert.equal(home.lessons.length, 30);
   assert.ok(
     home.lessons.every(
       (l) =>
@@ -82,15 +82,29 @@ test("Student, teacher and administrator workflow", async (t) => {
   cookie = "";
   await api("auth", { ...student, signup: false });
   const content = { ...require("./seed")[0], title: "Revision" };
+  content.questions = (await api("home")).lessons[0].questions.slice(0, 2);
+  await api("draft", { content: { ...content, questions: [] } }, 400);
+  await api(
+    "draft",
+    {
+      content: {
+        ...content,
+        questions: [{ question: "Test", a: "A", b: "A", answer: 0 }],
+      },
+    },
+    400,
+  );
   await api("draft", { id: 1, content });
   await api("approve", { id: 1 }, 403);
   cookie = admin;
   await api("approve", { id: 1 });
   assert.equal((await api("home")).lessons[0].title, "Revision");
+  assert.equal((await api("home")).lessons[0].questions.length, 2);
+  assert.equal((await api("quiz", { id: 1, choice: [1, 0] })).score, 2);
   await api("draft", { content });
   await api("approve", { id: 2 });
-  assert.equal((await api("home")).lessons.length, 9);
-  await api("delete", { id: 9 });
+  assert.equal((await api("home")).lessons.length, 31);
+  await api("delete", { id: 31 });
   await api("add", { category: "Test" });
   await api("remove", { category: "Test" });
 });

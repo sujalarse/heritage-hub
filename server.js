@@ -62,8 +62,31 @@ async function init() {
       );
     await query("insert into versions values(2) on conflict do nothing");
   }
+
+  await query(
+    "alter table progress add column if not exists previous_total int default 1",
+  );
+  if (!(await one("select * from versions where id=3"))) {
+    for (const item of require("./atlas")) {
+      await query(
+        "insert into categories values($1) on conflict do nothing",
+        item.category,
+      );
+      await query(
+        "insert into lessons(content) select $1::jsonb where not exists(select from lessons where content->>'source'=$2)",
+        JSON.stringify(item),
+        item.source,
+      );
+    }
+    await query("insert into versions values(3) on conflict do nothing");
+  }
 }
 const app = express();
+app.get("/health", async (req, res) => {
+  await query("select 1");
+  res.json({ ok: true });
+});
+
 if (prod) app.set("trust proxy", 1);
 app.use(
   require("helmet")({
@@ -179,7 +202,9 @@ app.get("/api/home", async ({ user }, res) => {
       ({ id, content }) => ({
         ...content,
         id,
-        questions: questions(content).map(({ answer, ...q }) => q),
+        questions: editor
+          ? questions(content)
+          : questions(content).map(({ answer, ...q }) => q),
         answer: editor ? content.answer : undefined,
       }),
     ),
@@ -231,9 +256,9 @@ app.get("/api/pdf/:id", async (req, res) => {
     "Class activity",
     l.activity,
     "Knowledge check",
-    l.question,
-    "A. " + l.a,
-    "B. " + l.b,
+    ...questions(l).map(
+      (q, i) => i + 1 + ". " + q.question + "\nA. " + q.a + "\nB. " + q.b,
+    ),
     l.source,
   ])
     doc.font("Helvetica").fontSize(12).text(line, { lineGap: 3 }).moveDown(0.7);
@@ -270,7 +295,7 @@ app.post("/api/:action", async (req, res) => {
       }));
       const score = results.filter((r) => r.correct).length;
       await query(
-        "update progress set previous_score=case when total<>$4 then score else previous_score end,score=case when total=$4 then greatest(score,$3) else $3 end,total=$4 where uid=$1 and lid=$2",
+        "update progress set previous_total=case when total<>$4 then total else previous_total end, previous_score=case when total<>$4 then score else previous_score end,score=case when total=$4 then greatest(score,$3) else $3 end,total=$4 where uid=$1 and lid=$2",
         uid,
         id,
         score,
@@ -315,6 +340,34 @@ app.post("/api/:action", async (req, res) => {
         )),
     );
     clean.answer = content.answer;
+    if (content.questions !== undefined) {
+      check(
+        Array.isArray(content.questions) &&
+          content.questions.length > 0 &&
+          content.questions.length <= 10,
+        "Use 1 to 10 questions.",
+        400,
+      );
+      clean.questions = content.questions.map((q) => {
+        check(
+          q &&
+            [q.question, q.a, q.b].every(
+              (x) => typeof x === "string" && x.trim() && x.length <= 500,
+            ) &&
+            [0, 1].includes(q.answer) &&
+            q.a.trim().toLowerCase() !== q.b.trim().toLowerCase(),
+          "Provide a question and two different answers.",
+          400,
+        );
+        return {
+          question: q.question.trim(),
+          a: q.a.trim(),
+          b: q.b.trim(),
+          answer: q.answer,
+        };
+      });
+      Object.assign(clean, clean.questions[0]);
+    }
     const links = [clean.source];
     if (clean.video) links.push(clean.video);
     if (!["circle", "lamp", "lotus", "dome"].includes(clean.art))

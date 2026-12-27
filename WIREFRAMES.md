@@ -1,6 +1,6 @@
 # Heritage Learning Hub | Screen map
 
-The collection repeats its four-card row for eight lessons. Progress and staff pages include summary counts. Each collection quiz repeats the answer group three times and shows an answer review. The home banner uses a Hampi photograph.
+The collection repeats its four-card row for 30 lessons in batches of 12. Progress and staff pages include summary counts. Each collection quiz repeats the answer group three times and shows an answer review. The home banner uses a Hampi photograph.
 
 Links use the URL hash. The browser Back button returns to the previous screen.
 
@@ -50,7 +50,7 @@ Links use the URL hash. The browser Back button returns to the previous screen.
 │ New lesson / Manage       │     │ Category / state / period │
 │ Pending submissions ▸     │←────│ Title / objective / story │
 │ Approve / Reject          │     │ Activity / sources / art  │
-│ Published lessons         │────→│ Quiz / options / key      │
+│ Published lessons         │────→│ Quiz / add / remove / key      │
 │ Open / Edit / Delete      │     │ [Submit for approval]     │
 └───────────────────────────┘     └───────────────────────────┘
 #manage

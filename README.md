@@ -4,7 +4,7 @@ A starter implementation for the Unified Mentor internship brief. Open this fold
 
 ## Updating an existing local installation
 
-Stop the old server with Ctrl+C. Run npm.cmd start from the updated folder, then refresh Chrome with Ctrl+Shift+R. Leave data/ intact. On startup version 2 adds four lessons and extends quiz score storage. Run one local instance only. A fresh install has eight lessons. The collection quizzes have three questions each. Custom lessons have one editable question. The extra questions in collection.js use the original source URL and first question as a lookup key. Check their relevance after editorial changes.
+Stop the old server with Ctrl+C. Run npm.cmd start from the updated folder, then refresh Chrome with Ctrl+Shift+R. Leave data/ intact. On startup the server adds the new lessons once. Run one local instance only. A fresh install has 30 lessons and 90 quiz questions. To add your own, open Studio or Admin, choose New lesson, then Add question for each additional item. Select the correct option for every question, submit and review in Admin. Each lesson supports 1 to 10 questions.
 
 ## 1. See your first page
 
@@ -66,7 +66,7 @@ Use the existing files as worked examples. Work through one exercise at a time. 
 |3|public/style.css defines the appearance. art.jsx draws the original illustrations with SVG shapes.|Change the hero background and undo with Ctrl+Z. Resize the window and inspect the grid rules.|
 |4|app.jsx handles links, forms and search. A hash like #lesson/1 identifies the screen and lesson.|Find Library. Add l.category to the searchable text and try searching Monument.|
 |5|server.js runs Express. An API is the set of URLs that the browser calls to read or change data.|Press F12 → Network → Fetch/XHR. Reload and open home → Response. Find the lesson titles. Observe the quiz request after submitting. Never share cookies or passwords.|
-|6|init creates PostgreSQL tables. seed.js supplies the first four lessons and collection.js supplies another four only once. PGlite saves local data in data/.|Trace one lesson from seed.js through /api/home into Library. Use the admin form for later changes. Changing the seed won't overwrite a running database.|
+|6|init creates PostgreSQL tables. seed.js supplies the first four lessons and collection.js supplies another four. atlas.js adds 22 more. PGlite saves local data in data/.|Trace one lesson from seed.js through /api/home into Library. Use the admin form for later changes. Changing the seed won't overwrite a running database.|
 |7|test.js exercises the server in a separate temporary database.|Run `npm.cmd test`. Expect one passing workflow. Change a test expectation locally, read the failure, undo and rerun.|
 
 To reproduce the setup from an empty practice directory, run `npm.cmd init -y`, then `npm.cmd install express helmet express-rate-limit react react-dom esbuild pdfkit pg @electric-sql/pglite prettier`. Copy the scripts section of this project's package.json. Create public/index.html and a minimal app.jsx rendering a heading, then run `npm.cmd run build`. Start server.js with express.static, init and /api/home. Add the catalogue, authentication, progress, teacher drafts and review endpoints in that order. Use the working project beside your practice directory to compare each feature. Keep the working copy intact.
@@ -76,6 +76,8 @@ To reproduce the setup from an empty practice directory, run `npm.cmd init -y`, 
 React sends a lesson ID and option number to POST /api/quiz. Express finds the account through a session cookie, reads the correct answer from PostgreSQL and compares it with the choice. The progress table retains the best score for the current quiz length and records the previous score when length changes. React displays the current attempt and reloads the best score. Signing out removes the session. Hiding the Admin link is only a visual convenience. The server checks the role on every protected action.
 
 ## 5. Put the source on GitHub
+
+Skip this section if you already have a GitHub remote. Check with git remote -v.
 
 Only share your own work and follow your internship's rules on AI assistance. Review and understand the changes first. Stop the app and run these commands from the project folder.
 
@@ -106,8 +108,8 @@ This uses one web service for the frontend and backend plus a separate PostgreSQ
 1. Sign in to [Render](https://dashboard.render.com/). Choose New → Postgres. Pick a name and region. Wait until ready. Copy the internal database URL privately. [Database guide](https://render.com/docs/databases)
 2. Choose New → Web Service, connect GitHub, grant access to your repository and select main. Choose the same region and Node runtime. Leave Root Directory blank when package.json is at the repository root.
 3. Set Build Command to `npm ci && npm run build` and Start Command to `node server.js`. [Express deployment guide](https://render.com/docs/deploy-node-express-app)
-4. In Environment add NODE_ENV with value production, DATABASE_URL with your internal URL and ADMIN_CODE with a new long random secret generated in a password manager. Keep these values out of Git. Leave PORT to Render. Use a single instance during first setup.
-5. Create the service. Look at Logs, wait for Live and open the HTTPS onrender.com address. Local accounts and edits stay on your computer. The hosted database starts with the eight initial lessons.
+4. In Environment add NODE_ENV with value production, DATABASE_URL with your internal URL and ADMIN_CODE with a new long random secret generated in a password manager. Keep these values out of Git. Leave PORT to Render. Set the health check path to /health. Use a single instance during first setup.
+5. Create the service. Look at Logs, wait for Live and open the HTTPS onrender.com address. Local accounts and edits stay on your computer. The hosted database starts with 30 initial lessons.
 6. Register the production administrator using the new invitation. Remove ADMIN_CODE in Render and redeploy. Sign in again to verify. Create and promote teachers only after checking their identity.
 7. Test from a private window on another device. Complete a quiz, download a PDF, reload after redeployment and verify the score persists. Check source and film links. Use Chrome DevTools Lighthouse on the hosted homepage, record load times on mobile and desktop and compare with the three-second goal. Record cold starts separately. Do not claim availability or performance without measurements.
 8. For updates use git add, review git status, commit and push again. Check the deployment logs. Back up PostgreSQL before schema changes. A code rollback does not undo database changes.
