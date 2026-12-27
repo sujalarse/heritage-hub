@@ -1,0 +1,74 @@
+{
+  "https://whc.unesco.org/en/list/252/": {
+    "i": 0,
+    "author": "Vinay8861",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:THE_TAJ_MAHAL.jpg",
+    "art": "dome",
+    "title": "Taj Mahal"
+  },
+  "https://ich.unesco.org/en/RL/garba-of-gujarat-01962": {
+    "i": 1,
+    "author": "DEBA PRASAD ROY",
+    "license": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:GARBA_DANCE_GUJARAT.jpg",
+    "art": "circle",
+    "title": "Garba of Gujarat"
+  },
+  "https://ich.unesco.org/en/RL/durga-puja-in-kolkata-00703": {
+    "i": 2,
+    "author": "Bsinha",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:KOLKATA_DURGA_PUJA.jpg",
+    "art": "lotus",
+    "title": "Durga Puja in Kolkata"
+  },
+  "https://ich.unesco.org/en/RL/kutiyattam-sanskrit-theatre-00010": {
+    "i": 3,
+    "author": "Navaneeth Krishnan S",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Koodiyattam.jpeg",
+    "art": "lamp",
+    "title": "Kutiyattam"
+  },
+  "https://whc.unesco.org/en/list/241/": {
+    "i": 4,
+    "author": "Hardeep Asrani from Hyderabad, India",
+    "license": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Hampi_stone_chariot.jpg",
+    "art": "dome",
+    "title": "Hampi"
+  },
+  "https://whc.unesco.org/en/list/246/": {
+    "i": 5,
+    "author": "Priyanka Swain",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Konark_sun_temple.jpg",
+    "art": "circle",
+    "title": "Konark Sun Temple"
+  },
+  "https://whc.unesco.org/en/list/524/": {
+    "i": 6,
+    "author": "achi28",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sanchi_Stupa%2C_Sanchi.jpg",
+    "art": "lotus",
+    "title": "Sanchi"
+  },
+  "https://whc.unesco.org/en/list/233/": {
+    "i": 7,
+    "author": "Mohammad Saquib Aslam",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Qutub_Minar_.jpg",
+    "art": "lamp",
+    "title": "Qutb Minar"
+  }
+}
